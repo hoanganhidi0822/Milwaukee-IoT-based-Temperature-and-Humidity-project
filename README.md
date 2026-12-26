@@ -17,6 +17,8 @@
 
 ---
 
+<p align="center"><img src="assets/sensor_nodes.jpg" width="56%" alt="Two sensor nodes showing live temperature and humidity"></p>
+
 ## TL;DR
 
 Every room gets a small display node that measures, filters, shows and publishes its climate. The system was deployed in **more than 20 rooms**, and all nodes can be updated remotely in a single step.
