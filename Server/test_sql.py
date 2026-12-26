@@ -1,9 +1,10 @@
+import os
 import psycopg2
 
 DB_NAME = "ESP32"
 DB_HOST = "10.147.37.59"
 DB_USER = "esp32"
-DB_PASS = "eGghHQpUxXzXS7"
+DB_PASS = os.environ["DB_PASS"]
 DB_PORT = "5432"
 
 conn = psycopg2.connect(database=DB_NAME,

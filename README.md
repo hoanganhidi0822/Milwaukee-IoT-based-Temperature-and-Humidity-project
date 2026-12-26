@@ -56,11 +56,12 @@ flowchart LR
 ```bash
 git clone https://github.com/hoanganhidi0822/Milwaukee-IoT-based-Temperature-and-Humidity-project.git
 cd Milwaukee-IoT-based-Temperature-and-Humidity-project/Project1
+export APP_ENC_KEY="..." APP_API_KEY="..."
 pio run -e release -t upload
 pio device monitor
 ```
 
-Hardware: LilyGO T-HMI (ESP32-S3) and an SHT3x-class I²C sensor on SDA 16 and SCL 15, address `0x44`. Provide your own Wi-Fi, MQTT, OTA and encryption settings.
+Hardware: LilyGO T-HMI (ESP32-S3) and an SHT3x-class I²C sensor on SDA 16 and SCL 15, address `0x44`. Wi-Fi and MQTT settings come from the SD card. The scripts in `Server/` read the database password from `DB_PASS`.
 
 ## Payload
 

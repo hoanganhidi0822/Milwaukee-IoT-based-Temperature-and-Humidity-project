@@ -30,8 +30,8 @@ String room;
 String line;
 String display_name;
 
-String Calib_Url = "http://10.147.37.59:5001/api/getExtInfo?key=XXV7lnIse9q4YGA11pXA&code=";
-String versionUrl = "http://10.147.37.59:5001/getESPFirm?key=XXV7lnIse9q4YGA11pXA&filePrefix=tempSensorLily&screenSize=2.8&version=" + String(APPVERSION) + "&check=Y";
+String Calib_Url = "http://10.147.37.59:5001/api/getExtInfo?key=" APPAPIKEY "&code=";
+String versionUrl = "http://10.147.37.59:5001/getESPFirm?key=" APPAPIKEY "&filePrefix=tempSensorLily&screenSize=2.8&version=" + String(APPVERSION) + "&check=Y";
 
 void downloadAndUpdate();
 
@@ -141,7 +141,7 @@ void Get_calib_data() {
 }
 
 void downloadAndUpdate() {
-    String firmwareUrl = "http://10.147.37.59:5001/getESPFirm?key=XXV7lnIse9q4YGA11pXA&filePrefix=tempSensorLily&screenSize=2.8&version=" + String(APPVERSION) + "&update=Y";
+    String firmwareUrl = "http://10.147.37.59:5001/getESPFirm?key=" APPAPIKEY "&filePrefix=tempSensorLily&screenSize=2.8&version=" + String(APPVERSION) + "&update=Y";
     http.begin(firmwareUrl);
     int httpCode = http.GET();
     if (httpCode == HTTP_CODE_OK) {
@@ -184,7 +184,7 @@ void downloadAndUpdate() {
 
 
 void check_name() {
-    String server_Url = "http://10.147.37.59:5001/api/checkexist?key=XXV7lnIse9q4YGA11pXA&code=";
+    String server_Url = "http://10.147.37.59:5001/api/checkexist?key=" APPAPIKEY "&code=";
     server_Url += boardID;
     server_Url += "&devicetype=TEMP";
     http.begin(server_Url);
@@ -229,7 +229,7 @@ void check_name() {
 
 void updateFirmwareVersion() {
     Serial.println("Updating firmware version...");
-    String url = "http://10.147.37.59:5001/api/esp_data/firm_ver?key=XXV7lnIse9q4YGA11pXA&code=" + String(boardID);
+    String url = "http://10.147.37.59:5001/api/esp_data/firm_ver?key=" APPAPIKEY "&code=" + String(boardID);
 
     DynamicJsonDocument doc(512);
     doc["firm_ver"] = String(APPVERSION);
